@@ -8,7 +8,7 @@ import (
 
 func main() {
 	var input []string
-	err := utils.ReadFile("./{{ .Year }}/day{{.Day}}/input", &input)
+	err := utils.ReadFile("./{{ .Year }}/{{.Day}}/input", &input)
 	if err != nil {
 		log.Panicf("failed to read file: %v", err)
 	}
