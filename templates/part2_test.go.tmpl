@@ -1,0 +1,34 @@
+package main
+
+import (
+	"testing"
+)
+
+func TestPart2(t *testing.T) {
+	var tcs = []struct {
+		input string
+		want  int
+	}{
+		{
+			input: "",
+			want:  0,
+		},
+		{
+			input: "",
+			want:  0,
+		},
+		{
+			input: "",
+			want:  0,
+		},
+	}
+
+	for _, tc := range tcs {
+		t.Run("part 2_"+tc.input, func(t *testing.T) {
+			got := Part2([]string{tc.input})
+			if got != tc.want {
+				t.Errorf("got %d, want %d", got, tc.want)
+			}
+		})
+	}
+}
