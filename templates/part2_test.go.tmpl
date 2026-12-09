@@ -1,31 +1,32 @@
 package main
 
 import (
+	"fmt"
 	"testing"
 )
 
 func TestPart2(t *testing.T) {
 	var tcs = []struct {
-		input string
+		input []string
 		want  int
 	}{
 		{
-			input: "",
+			input: []string{""},
 			want:  0,
 		},
 		{
-			input: "",
+			input: []string{""},
 			want:  0,
 		},
 		{
-			input: "",
+			input: []string{""},
 			want:  0,
 		},
 	}
 
-	for _, tc := range tcs {
-		t.Run("part 2_"+tc.input, func(t *testing.T) {
-			got := Part2([]string{tc.input})
+	for i, tc := range tcs {
+		t.Run(fmt.Sprintf("part 2_%d", i), func(t *testing.T) {
+			got := Part2(tc.input)
 			if got != tc.want {
 				t.Errorf("got %d, want %d", got, tc.want)
 			}
