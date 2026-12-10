@@ -5,7 +5,7 @@ type location struct {
 	y int
 }
 
-func toGrid(input []string) (result map[location]string, length int) {
+func toGrid(input []string) (map[location]string, int) {
 	r := make(map[location]string)
 
 	for row := range input {
@@ -36,8 +36,7 @@ func Part1(input []string) int {
 			// found a tree, note distance
 			distance := x - key.x
 
-			// if theres not a tree with the same distance in the y axis from original x,
-			// it can be ignored.
+			// bottom left must exist
 			if _, ok := grid[location{x: key.x, y: key.y + distance}]; !ok {
 				continue
 			}
